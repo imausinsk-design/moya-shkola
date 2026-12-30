@@ -1,5 +1,5 @@
 // «Моя школа»: работа без интернета. Версия меняется при каждой сборке — старый кэш удаляется.
-const V='myschool-d74a44a12b',FILES=["./", "apple-touch-icon.png", "fonts/iJWKBXyIfDnIV7nBrXyw023e.woff2", "fonts/iJWKBXyIfDnIV7nFrXyw023e1Ik.woff2", "fonts/rubik.css", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "index.html", "manifest.webmanifest"];
+const V='myschool-9e54582deb',FILES=["./", "apple-touch-icon.png", "fonts/iJWKBXyIfDnIV7nBrXyw023e.woff2", "fonts/iJWKBXyIfDnIV7nFrXyw023e1Ik.woff2", "fonts/rubik.css", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "index.html", "manifest.webmanifest"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
